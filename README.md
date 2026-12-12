@@ -139,7 +139,7 @@ prompt, with a plan first and no code at step 0. Every prompt and its result are
 - **How bugs were found.** Each step ended with tests on invented data, `ruff`, a check of every screen in a real
   browser and, for Ask, live calls to Claude.
 - **What is recorded.** Every bug found this way is listed with its cause, fix and the test or check that proves it in
-  [docs/BUGS_FIXED.md](docs/BUGS_FIXED.md) (33 bugs). The step-by-step log is in
+  [docs/BUGS_FIXED.md](docs/BUGS_FIXED.md) (33 bugs). Screenshots of every step are in [docs/screenshots/process](docs/screenshots/process/README.md). The step-by-step log is in
   [docs/DEBUG_LOG.md](docs/DEBUG_LOG.md).
 - **Examples:**
   - **The final grade was too high.** It averaged only the graded work (15.33). It now counts every evaluation (11.5).
