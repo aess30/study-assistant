@@ -77,7 +77,7 @@ def new_slide(prs, n, kicker, title):
 def main():
     prs = Presentation()
     prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
-    P = SHOTS / "process"
+    P = ROOT / "screenshots_of_the_process"
 
     # 1 Title
     s = prs.slides.add_slide(prs.slide_layouts[6])

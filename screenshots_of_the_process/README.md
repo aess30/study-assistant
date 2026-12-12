@@ -1,4 +1,4 @@
-# Process screenshots
+# Screenshots of the process
 
 Read them in order: they follow the whole build, from the plan to the finished app.
 

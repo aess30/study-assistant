@@ -66,6 +66,7 @@ study-assistant/
 ├── scripts/               sample data and slide generators
 ├── tests/                 145 tests (pytest)
 ├── presentation/          StudyAssistant.pptx and .pdf (9 slides)
+├── screenshots_of_the_process/  20 screenshots of the build, in order
 └── docs/                  bug list, logs, prompts, screenshots
 ```
 
@@ -156,7 +157,7 @@ prompt, with a plan first and no code at step 0. Every prompt and its result are
 - **How bugs were found.** Each step ended with tests on invented data, `ruff`, a check of every screen in a real
   browser and, for Ask, live calls to Claude.
 - **What is recorded.** Every bug found this way is listed with its cause, fix and the test or check that proves it in
-  [docs/BUGS_FIXED.md](docs/BUGS_FIXED.md) (33 bugs). Screenshots of every step are in [docs/screenshots/process](docs/screenshots/process/README.md). The step-by-step log is in
+  [docs/BUGS_FIXED.md](docs/BUGS_FIXED.md) (33 bugs). Screenshots of every step are in [screenshots_of_the_process](screenshots_of_the_process/README.md). The step-by-step log is in
   [docs/DEBUG_LOG.md](docs/DEBUG_LOG.md).
 - **Examples:**
   - **The final grade was too high.** It averaged only the graded work (15.33). It now counts every evaluation (11.5).
@@ -182,95 +183,95 @@ prompt, with a plan first and no code at step 0. Every prompt and its result are
 
 ## Build walkthrough (screenshots)
 
-The whole build in order, from the plan to the finished app. Numbers match the files in [docs/screenshots/process](docs/screenshots/process/README.md).
+The whole build in order, from the plan to the finished app. Numbers match the files in [screenshots_of_the_process](screenshots_of_the_process/README.md).
 
 ### 1. Plan (step 0)
 
 **01.** Step 0 prompt: plan first, no code.
 
-![01](docs/screenshots/process/01_step0_prompt_plan.png)
+![01](screenshots_of_the_process/01_step0_prompt_plan.png)
 
 **02.** The plan the agent wrote: folders, files, dependencies.
 
-![02](docs/screenshots/process/02_step0_plan_structure.png)
+![02](screenshots_of_the_process/02_step0_plan_structure.png)
 
 ### 2. Build, one prompt per step
 
 **03.** Step 1 prompt: scaffold and sample data.
 
-![03](docs/screenshots/process/03_step1_prompt_scaffold.png)
+![03](screenshots_of_the_process/03_step1_prompt_scaffold.png)
 
 **04.** Step 1 result: one test failed, the agent fixed it, 15 tests pass.
 
-![04](docs/screenshots/process/04_step1_result_tests.png)
+![04](screenshots_of_the_process/04_step1_result_tests.png)
 
 **05.** Step 2 prompt: one reader per file format.
 
-![05](docs/screenshots/process/05_step2_prompt_readers.png)
+![05](screenshots_of_the_process/05_step2_prompt_readers.png)
 
 **06.** Debugging: a failing test, the cause found, the test fixed.
 
-![06](docs/screenshots/process/06_step2_debug_failing_test.png)
+![06](screenshots_of_the_process/06_step2_debug_failing_test.png)
 
 **07.** Step 3 prompt: search and Ask with Claude.
 
-![07](docs/screenshots/process/07_step3_prompt_search_ask.png)
+![07](screenshots_of_the_process/07_step3_prompt_search_ask.png)
 
 **08.** Step 4 prompt: syllabus, grades and exam prep.
 
-![08](docs/screenshots/process/08_step4_prompt_grades_prep.png)
+![08](screenshots_of_the_process/08_step4_prompt_grades_prep.png)
 
 **09.** Step 5 prompt: the local web app.
 
-![09](docs/screenshots/process/09_step5_prompt_web_app.png)
+![09](screenshots_of_the_process/09_step5_prompt_web_app.png)
 
 **10.** Debugging: a failing upload test with accented file names.
 
-![10](docs/screenshots/process/10_step5_debug_failing_test.png)
+![10](screenshots_of_the_process/10_step5_debug_failing_test.png)
 
 **11.** Step 6 prompt: real course files, try to break it.
 
-![11](docs/screenshots/process/11_step6_prompt_real_files.png)
+![11](screenshots_of_the_process/11_step6_prompt_real_files.png)
 
 ### 3. Bug evidence and publishing (step 9)
 
 **12.** Step 9 prompt: list every bug, then publish.
 
-![12](docs/screenshots/process/12_step9_prompt_bugfix_publish.png)
+![12](screenshots_of_the_process/12_step9_prompt_bugfix_publish.png)
 
 **13.** The repo is created and pushed only after an explicit "yes".
 
-![13](docs/screenshots/process/13_step9_publish_with_approval.png)
+![13](screenshots_of_the_process/13_step9_publish_with_approval.png)
 
 **14.** The published repo checked from a fresh clone.
 
-![14](docs/screenshots/process/14_step9_repo_published.png)
+![14](screenshots_of_the_process/14_step9_repo_published.png)
 
 ### 4. Final app
 
 **15.** Home: courses, current grade, next deadlines.
 
-![15](docs/screenshots/process/15_app_home.png)
+![15](screenshots_of_the_process/15_app_home.png)
 
 **16.** Ask bubble: Claude answers from the course material.
 
-![16](docs/screenshots/process/16_app_ask_bubble.png)
+![16](screenshots_of_the_process/16_app_ask_bubble.png)
 
 **17.** Course calendar, with your own events.
 
-![17](docs/screenshots/process/17_app_course_calendar.png)
+![17](screenshots_of_the_process/17_app_course_calendar.png)
 
 **18.** Course overview: evaluations and where you stand.
 
-![18](docs/screenshots/process/18_app_course_overview.png)
+![18](screenshots_of_the_process/18_app_course_overview.png)
 
 **19.** Material: uploaded files and what was read from each.
 
-![19](docs/screenshots/process/19_app_course_material.png)
+![19](screenshots_of_the_process/19_app_course_material.png)
 
 **20.** Grades and the AI review of each evaluation.
 
-![20](docs/screenshots/process/20_app_course_grades.png)
+![20](screenshots_of_the_process/20_app_course_grades.png)
 
 ## Privacy and limits
 
