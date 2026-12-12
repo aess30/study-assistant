@@ -29,3 +29,11 @@ Result: 110 tests pass, ruff clean. Security: listens on 127.0.0.1 only, rejects
 ## Step 6 – Real files test
 Asked for: run everything on my real course files (never copying their content into the repo), try every screen in the browser including upload and remove, fix problems with tests on invented data, then try to break it on purpose.
 Result: the real calendar export was empty (an export setting, not a bug), plus 7 bugs fixed (see DEBUG_LOG). Upload, wrong type, empty calendar and remove were tried in a real browser. New tests cover huge files, wrong types, empty .ics, odd names (accents, emoji, very long), long and strange questions and bad API bodies. The real text summaries were not available yet.
+
+## Step 7 – Redesign and fixes (docs/PROMPT_REDESIGN.md)
+Asked for: final grade over all evaluations (missing = 0), Save updates every screen, many courses with add/remove, Home cards, course tabs, an Ask bubble, own calendar events, a high-contrast design, and Ask that reads the whole course instead of keyword search.
+Result: 145 tests pass, ruff clean. GE004X shows 11.5 (14/15/17, E4 missing). Claude answers greetings and course questions with sources. The shipped course now includes its grades and AI reviews.
+
+## Step 9 – Evidence and publishing (docs/PROMPT_GITHUB.md)
+Asked for: one page with every bug, its cause, fix and check; screenshots; secret scan; public repo; fresh-clone test.
+Result: docs/BUGS_FIXED.md (33 bugs). Published at github.com/aess30/study-assistant. The fresh-clone test found one more bug (a .gitignore rule hid the test files), fixed and pushed.
