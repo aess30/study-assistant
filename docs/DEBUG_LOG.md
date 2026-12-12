@@ -37,3 +37,4 @@ One line per problem: what broke, why, and the fix. Summary with checks: [BUGS_F
 | 7 | Course events deletable | No own/course distinction | Own events only (★); 403 for course events |
 | 7 | "Not in your course material" for greetings | RAG sent only top 5 passages | Whole course to Claude with prompt caching |
 | 7 | Fresh clone had no grades | Grades only in git-ignored `data/` | `default_course/grades.json` loaded on first run |
+| 9 | Fresh clone failed 5 tests | `.gitignore` `data/` hid `tests/data/` | `/data/` + tests generate the broken files |

@@ -25,4 +25,4 @@ Run the app with `study-assistant serve` and open http://127.0.0.1:8000. After a
 ## Problem-solving process
 
 Every bug found while building the app is listed with its cause, fix and the test or check that proves it in
-[docs/BUGS_FIXED.md](docs/BUGS_FIXED.md) (32 bugs). The step-by-step log is in [docs/DEBUG_LOG.md](docs/DEBUG_LOG.md).
+[docs/BUGS_FIXED.md](docs/BUGS_FIXED.md) (33 bugs). The step-by-step log is in [docs/DEBUG_LOG.md](docs/DEBUG_LOG.md).

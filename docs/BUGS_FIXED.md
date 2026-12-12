@@ -9,7 +9,7 @@ StudyAssistant was built with an LLM coding agent. Bugs were found in four ways:
 
 Each fix has a test or a recorded check.
 
-**Final result:** 145 tests pass, `ruff check .` is clean, and a fresh install opens with the course, grades and AI reviews.
+**Final result:** 145 tests pass (also in a fresh clone), `ruff check .` is clean, and a fresh install opens with the course, grades and AI reviews.
 
 | # | Area | Problem (what the user saw) | Cause | Fix | How it was checked |
 |---|---|---|---|---|---|
@@ -45,5 +45,6 @@ Each fix has a test or a recorded check.
 | 30 | Tooling | Ruff E501, B905 and B023. | Long lines, `zip()` without `strict`, and late-bound loop variables. | Lines were wrapped, `strict=True` added, and default arguments used. | `ruff check .` |
 | 31 | Tooling | The server did not answer for the first screenshots. | It was started in a shell that ended. | It runs as a background task. | Browser |
 | 32 | Tooling | Prep said "topics below" when they were above. | Wrong word in the message. | Changed to "above". | `test_no_key_lists_topics_and_skips_quiz` |
+| 33 | Tooling | A fresh clone from GitHub failed 5 tests. | The `.gitignore` rule `data/` also hid `tests/data/` (the broken test files). | The rule is now `/data/`, and the tests generate their broken files when they are missing. | Fresh clone: all tests pass |
 
-**Totals:** Grades 4 · Courses 5 · Ask / Claude 5 · Calendar 4 · Front end 8 · Files 3 · Tooling 3 = **32 bugs fixed**.
+**Totals:** Grades 4 · Courses 5 · Ask / Claude 5 · Calendar 4 · Front end 8 · Files 3 · Tooling 4 = **33 bugs fixed**.
