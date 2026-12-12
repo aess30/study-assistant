@@ -1,0 +1,47 @@
+{
+  "_about": "AI-written review for each graded item of the course shipped with the app. Made by Claude from the course summary and calendar when each activity was identified. Shown on the Grades screen.",
+  "E1": {
+    "summary": "NOTA 1 graded Chapter 1, the research problem. You had to describe the problem with the diagnostic table (Méndez), state the research question, and register a thesis topic and title (AQP technique). Score out of 20: exercises 7 + Chapter 1 text in Word 8 + oral presentation 5. Submission window: 21 Sep 08:00 – 23 Sep 21:00; oral presentations on 23 and 28 Sep.",
+    "material": [
+      "Ishikawa diagram (week of 31 Aug)",
+      "Reading: Hernández, chapter 3, and Méndez's diagnostic table",
+      "Problem statement and problem formulation sessions",
+      "Self-assessment rubric for Chapter 1",
+      "Oral presentation tips and example (General section)"
+    ],
+    "ask": "What did NOTA 1 grade, and how were its 20 points split?"
+  },
+  "E2": {
+    "summary": "NOTA 2 graded the progress of the research work. It needed at least Chapters 1, 2 and 3 plus Chapter 4 (results: how each specific objective will be reached). Chapters 1–3 had to be at least 40 pages, and Annex 1 had to list the background of 3 SCOPUS references on methodology. Window: 8 Oct – 17 Oct 22:00.",
+    "material": [
+      "Theoretical framework and research design (PDF)",
+      "Research methodology example (PDF)",
+      "Chapter III – methodology task: alternatives table and specific method",
+      "PRISMA method (PPT)",
+      "UNI central library databases (for SCOPUS)"
+    ],
+    "ask": "What did NOTA 2 require, and how long did chapters 1 to 3 have to be?"
+  },
+  "E3": {
+    "summary": "The oral defence presented the whole research: problem, method, results for each specific objective, and the social and economic impact. Slides were first shown in a preview session (9, 11 or 16 Nov) and uploaded by 15 Nov 21:00. The defence took place on 18 and 23 Nov; speakers then got written recommendations.",
+    "material": [
+      "Week 11: social and economic impact, prepare slides",
+      "Example: Quispe – Six Sigma (PDF)",
+      "Oral presentation tips – example (PDF)",
+      "Thesis presentation examples (General section)",
+      "Oral defence schedule for 18 and 23 Nov (XLS)"
+    ],
+    "ask": "How was the oral defence organised, and what did the slides need to cover?"
+  },
+  "E4": {
+    "summary": "The final research work was the complete document with the proper cover page, uploaded 29 Nov – 30 Nov 16:00. Before that, Turnitin checks were run in class (16 and 25 Nov) to review originality. An edited version of the work was due 2 Dec – 4 Dec.",
+    "material": [
+      "APA 7th edition guide (PPT) and APA thesis template (DOC)",
+      "Research protocol – research profile format (DOC)",
+      "Guidelines on research work and theses; RR 1439 and its questions",
+      "Rubric to assess a research work (XLS)",
+      "Bachelor degree rules – RR 1390 (Sep 2026)"
+    ],
+    "ask": "What did the final research work need, and what were the Turnitin and edited-version dates?"
+  }
+}

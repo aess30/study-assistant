@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudyAssistant</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Main">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">S</span>
+        <div>
+          <div class="brand-name">StudyAssistant</div>
+          <div class="brand-course" id="today-line">Loading…</div>
+        </div>
+      </div>
+      <nav aria-label="All courses">
+        <a href="#home" data-view="home" data-title="Home"><span class="ico" aria-hidden="true">⌂</span>Home</a>
+        <a href="#calendar" data-view="calendar" data-title="Calendar"><span class="ico" aria-hidden="true">▦</span>Calendar</a>
+        <a href="#grades" data-view="grades" data-title="Grades"><span class="ico" aria-hidden="true">%</span>Grades</a>
+      </nav>
+      <div class="courses-nav">
+        <div class="nav-label">My courses</div>
+        <ul id="course-list" class="course-list" aria-label="My courses"></ul>
+        <button type="button" class="add-course" id="add-course-btn">+ Add course</button>
+      </div>
+      <div class="side-foot">
+        <div class="key-state" id="key-state"></div>
+        <button type="button" class="theme-btn" id="theme-btn" aria-label="Switch light or dark mode">◐ Dark mode</button>
+        <div class="privacy">Your files stay on this computer.</div>
+      </div>
+    </aside>
+    <main id="main" tabindex="-1">
+      <div class="banner" id="banner" hidden></div>
+      <section id="view" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <button type="button" class="ask-bubble" id="ask-bubble" hidden aria-controls="ask-panel" aria-expanded="false">
+    <span class="ask-q" aria-hidden="true">?</span><span id="ask-bubble-text">Ask</span>
+  </button>
+  <section class="ask-panel" id="ask-panel" hidden role="dialog" aria-labelledby="ask-title">
+    <header class="ask-panel-head">
+      <div><h2 id="ask-title">Ask</h2><p class="small muted" id="ask-sub">Answers come only from this course's material.</p>
+        <select id="ask-course" class="ask-course" aria-label="Course to ask about" hidden></select></div>
+      <button type="button" class="icon-btn" id="ask-close" aria-label="Close the chat">✕</button>
+    </header>
+    <div class="msgs" id="msgs"></div>
+    <form class="composer" id="ask-form">
+      <input type="text" id="q" placeholder="Ask about this course…" aria-label="Your question" maxlength="1000">
+      <button class="btn" type="submit">Ask</button>
+    </form>
+  </section>
+
+  <dialog id="passage" aria-labelledby="passage-title">
+    <form method="dialog" class="dlg">
+      <header><h2 id="passage-title">Source</h2><button class="icon-btn" aria-label="Close">✕</button></header>
+      <div class="dlg-meta" id="passage-meta"></div>
+      <pre id="passage-text"></pre>
+    </form>
+  </dialog>
+
+  <dialog id="add-course" aria-labelledby="add-course-title">
+    <form class="dlg" id="add-course-form">
+      <header><h2 id="add-course-title">Add a course</h2>
+        <button type="button" class="icon-btn" id="add-course-close" aria-label="Close">✕</button></header>
+      <div class="dlg-body">
+        <label class="field">Course code <input name="code" required maxlength="12" placeholder="e.g. MA-101" autocomplete="off"></label>
+        <label class="field">Course name <input name="name" required maxlength="80" placeholder="e.g. Calculus I" autocomplete="off"></label>
+        <p class="small muted">Code: 2–12 letters, digits or dashes. Then open the course and upload its syllabus and material.</p>
+        <div class="err small" id="add-course-msg" aria-live="polite"></div>
+        <div><button class="btn" type="submit">Add course</button></div>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="add-event" aria-labelledby="add-event-title">
+    <form class="dlg" id="add-event-form">
+      <header><h2 id="add-event-title">Add an event</h2>
+        <button type="button" class="icon-btn" id="add-event-close" aria-label="Close">✕</button></header>
+      <div class="dlg-body">
+        <label class="field">Title <input name="title" required maxlength="120" placeholder="e.g. Study group – chapter 2" autocomplete="off"></label>
+        <div class="row2">
+          <label class="field">Date <input name="date" type="date" required></label>
+          <label class="field">Time (optional) <input name="time" type="time"></label>
+        </div>
+        <div class="row2">
+          <label class="field">Type
+            <select name="kind"><option value="other">Other</option><option value="class">Class / study</option>
+              <option value="delivery">Delivery</option><option value="exam">Exam</option><option value="presentation">Presentation</option></select></label>
+          <label class="field">Course <select name="course" id="add-event-course"></select></label>
+        </div>
+        <label class="field">Note (optional) <input name="note" maxlength="300" autocomplete="off"></label>
+        <div class="err small" id="add-event-msg" aria-live="polite"></div>
+        <div><button class="btn" type="submit">Add event</button></div>
+      </div>
+    </form>
+  </dialog>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# secrets and private data
+.env
+my_courses/*
+!my_courses/README.md
+data/
+output/
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.DS_Store

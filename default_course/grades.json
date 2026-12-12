@@ -1,0 +1,5 @@
+{
+  "_about": "Grades shipped with the default course, loaded into data/grades.json on the first run only. Scale 0-20.",
+  "grades": {"E1": 14.0, "E2": 15.0, "E3": 17.0},
+  "weights": {"E1": 25.0, "E2": 25.0, "E3": 25.0, "E4": 25.0}
+}

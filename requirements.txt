@@ -1,0 +1,9 @@
+flask>=3.0,<4
+pypdf>=4.0,<7
+python-docx>=1.1,<2
+python-pptx>=1.0,<2
+# optional: Ask and quizzes with Claude
+anthropic>=0.40,<3
+# development
+pytest>=8,<10
+ruff>=0.5,<1
