@@ -9,7 +9,7 @@ from pptx.util import Emu, Inches, Pt
 
 ROOT = Path(__file__).resolve().parent.parent
 SHOTS = ROOT / "docs" / "screenshots"
-OUT = ROOT / "presentation" / "StudyAssistant.pptx"
+OUT = ROOT / "presentation" / "generated_draft.pptx"  # first draft; the final deck was edited by hand
 
 BG, PANEL, TEXT, MUTED, ACCENT = "0B1120", "131C31", "F1F5F9", "A9B6CB", "22D3EE"
 FONT = "Arial"
@@ -83,7 +83,7 @@ def main():
     s = prs.slides.add_slide(prs.slide_layouts[6])
     s.background.fill.solid()
     s.background.fill.fore_color.rgb = rgb(BG)
-    picture(s, P / "20_app_home.png", 6.3, 1.0, 6.6, 5.5)
+    picture(s, P / "15_app_home.png", 6.3, 1.0, 6.6, 5.5)
     box(s, 0, 0, 0.12, 7.5, ACCENT)
     text(s, 0.7, 1.4, 5.6, 0.4, ["FINAL EXAM PROJECT · DECEMBER 2026"], size=12, color=ACCENT, bold=True)
     text(s, 0.7, 1.9, 5.6, 1.2, ["StudyAssistant"], size=46, bold=True)
@@ -105,7 +105,7 @@ def main():
         text(s, 0.85, y + 0.55, 5.2, 0.7, [d], size=13, color=MUTED)
     text(s, 0.6, 6.15, 5.8, 1, ["Rules: runs only on this computer · no passwords stored · key only in .env · "
                                 "ships with a real course so it never opens blank."], size=12, color=MUTED)
-    picture(s, P / "23_app_course_overview.png", 6.6, 1.6, 6.3, 5.2)
+    picture(s, P / "18_app_course_overview.png", 6.6, 1.6, 6.3, 5.2)
 
     # 3 Architecture
     s = new_slide(prs, 3, "Architecture", "Small, local, no build step")
@@ -154,7 +154,7 @@ def main():
                                ("No key? Keyword search (BM25) still shows the best passages.", {"bullet": True}),
                                ("", {}),
                                ("Same rules for the 5-question practice quiz.", {"color": MUTED})], size=14)
-    picture(s, P / "21_app_ask_bubble.png", 6.7, 1.6, 6.2, 5.2)
+    picture(s, P / "16_app_ask_bubble.png", 6.7, 1.6, 6.2, 5.2)
 
     # 6 Debugging: method
     s = new_slide(prs, 6, "Debugging", "33 bugs found and fixed, each with proof")
@@ -197,8 +197,8 @@ def main():
         box(s, x, 1.6, 2.95, 1.15, PANEL)
         text(s, x + 0.2, 1.65, 2.7, 0.6, [v], size=26, bold=True, color=ACCENT)
         text(s, x + 0.2, 2.25, 2.7, 0.4, [label], size=12, color=MUTED)
-    picture(s, P / "25_app_course_grades.png", 0.6, 3.0, 6.0, 3.9)
-    picture(s, P / "22_app_course_calendar.png", 6.85, 3.0, 6.0, 3.9)
+    picture(s, P / "20_app_course_grades.png", 0.6, 3.0, 6.0, 3.9)
+    picture(s, P / "17_app_course_calendar.png", 6.85, 3.0, 6.0, 3.9)
 
     # 9 Publishing
     s = new_slide(prs, 9, "Publishing", "Public repo, checked from a fresh clone")
