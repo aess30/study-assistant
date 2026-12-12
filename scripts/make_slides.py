@@ -192,11 +192,11 @@ def main():
     # 8 Results
     s = new_slide(prs, 8, "Results", "It works on a real course")
     stats = [("145", "tests pass"), ("0", "ruff problems"), ("11.5 / 20", "GE004X final grade"), ("~3 s", "Ask answer")]
-    for i, (v, l) in enumerate(stats):
+    for i, (v, label) in enumerate(stats):
         x = 0.6 + i * 3.15
         box(s, x, 1.6, 2.95, 1.15, PANEL)
         text(s, x + 0.2, 1.65, 2.7, 0.6, [v], size=26, bold=True, color=ACCENT)
-        text(s, x + 0.2, 2.25, 2.7, 0.4, [l], size=12, color=MUTED)
+        text(s, x + 0.2, 2.25, 2.7, 0.4, [label], size=12, color=MUTED)
     picture(s, P / "25_app_course_grades.png", 0.6, 3.0, 6.0, 3.9)
     picture(s, P / "22_app_course_calendar.png", 6.85, 3.0, 6.0, 3.9)
 
