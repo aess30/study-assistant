@@ -52,6 +52,23 @@ The app ships with one real course, **GE004X Taller de Investigación**. It incl
   - Text contrast is AAA, the fonts ship with the app (no CDN), and the layout is responsive and keyboard friendly.
 - **Command line.** The same features are available without the browser (see Commands).
 
+## Project structure
+
+```
+study-assistant/
+├── README.md              this file
+├── requirements.txt       package list
+├── pyproject.toml         install + the study-assistant command
+├── .env.example           copy to .env for the optional Claude key
+├── study_assistant/       the app (Python + web/ front end)
+├── default_course/        the shipped course GE004X: files, grades, AI reviews
+├── sample_data/           invented course RW-101 for quick tests
+├── scripts/               sample data and slide generators
+├── tests/                 145 tests (pytest)
+├── presentation/          StudyAssistant.pptx and .pdf (9 slides)
+└── docs/                  bug list, logs, prompts, screenshots
+```
+
 ## Architecture
 
 ```
@@ -72,7 +89,7 @@ Flask server (study_assistant/server.py)
 - **The key:** `.env`.
 - All three are git-ignored.
 
-## Setup
+## Setup (clone and run)
 
 You need Python 3.10 or newer.
 
@@ -163,6 +180,98 @@ prompt, with a plan first and no code at step 0. Every prompt and its result are
 |---|---|
 | ![Grades](docs/screenshots/app_grades.png) | ![Ask](docs/screenshots/app_ask.png) |
 
+## Build walkthrough (screenshots)
+
+The whole build in order, from the plan to the finished app. Numbers match the files in [docs/screenshots/process](docs/screenshots/process/README.md).
+
+### 1. Plan (step 0)
+
+**01.** Step 0 prompt: plan first, no code.
+
+![01](docs/screenshots/process/01_step0_prompt_plan.png)
+
+**02.** The plan the agent wrote: folders, files, dependencies.
+
+![02](docs/screenshots/process/02_step0_plan_structure.png)
+
+### 2. Build, one prompt per step
+
+**03.** Step 1 prompt: scaffold and sample data.
+
+![03](docs/screenshots/process/03_step1_prompt_scaffold.png)
+
+**04.** Step 1 result: one test failed, the agent fixed it, 15 tests pass.
+
+![04](docs/screenshots/process/04_step1_result_tests.png)
+
+**05.** Step 2 prompt: one reader per file format.
+
+![05](docs/screenshots/process/05_step2_prompt_readers.png)
+
+**06.** Debugging: a failing test, the cause found, the test fixed.
+
+![06](docs/screenshots/process/06_step2_debug_failing_test.png)
+
+**07.** Step 3 prompt: search and Ask with Claude.
+
+![07](docs/screenshots/process/07_step3_prompt_search_ask.png)
+
+**08.** Step 4 prompt: syllabus, grades and exam prep.
+
+![08](docs/screenshots/process/08_step4_prompt_grades_prep.png)
+
+**09.** Step 5 prompt: the local web app.
+
+![09](docs/screenshots/process/09_step5_prompt_web_app.png)
+
+**10.** Debugging: a failing upload test with accented file names.
+
+![10](docs/screenshots/process/10_step5_debug_failing_test.png)
+
+**11.** Step 6 prompt: real course files, try to break it.
+
+![11](docs/screenshots/process/11_step6_prompt_real_files.png)
+
+### 3. Bug evidence and publishing (step 9)
+
+**12.** Step 9 prompt: list every bug, then publish.
+
+![12](docs/screenshots/process/12_step9_prompt_bugfix_publish.png)
+
+**13.** The repo is created and pushed only after an explicit "yes".
+
+![13](docs/screenshots/process/13_step9_publish_with_approval.png)
+
+**14.** The published repo checked from a fresh clone.
+
+![14](docs/screenshots/process/14_step9_repo_published.png)
+
+### 4. Final app
+
+**15.** Home: courses, current grade, next deadlines.
+
+![15](docs/screenshots/process/15_app_home.png)
+
+**16.** Ask bubble: Claude answers from the course material.
+
+![16](docs/screenshots/process/16_app_ask_bubble.png)
+
+**17.** Course calendar, with your own events.
+
+![17](docs/screenshots/process/17_app_course_calendar.png)
+
+**18.** Course overview: evaluations and where you stand.
+
+![18](docs/screenshots/process/18_app_course_overview.png)
+
+**19.** Material: uploaded files and what was read from each.
+
+![19](docs/screenshots/process/19_app_course_material.png)
+
+**20.** Grades and the AI review of each evaluation.
+
+![20](docs/screenshots/process/20_app_course_grades.png)
+
 ## Privacy and limits
 
 - **No passwords are stored.** The optional key lives only in `.env`. Your files stay in `my_courses/`, which git
@@ -171,6 +280,10 @@ prompt, with a plan first and no code at step 0. Every prompt and its result are
 - **Scanned PDFs without text cannot be read.** The app says so for each file.
 - **Very large courses are cut.** Above about 400,000 characters, Claude gets the passages that best match the question
   first.
+
+## Presentation
+
+The 9 slides (objectives, architecture, LLM use and debugging, results) are in [presentation/StudyAssistant.pdf](presentation/StudyAssistant.pdf) and [presentation/StudyAssistant.pptx](presentation/StudyAssistant.pptx).
 
 ## License
 
