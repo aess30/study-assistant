@@ -65,7 +65,7 @@ study-assistant/
 ├── sample_data/           invented course RW-101 for quick tests
 ├── scripts/               sample data and slide generators
 ├── tests/                 145 tests (pytest)
-├── presentation/          StudyAssistant.pptx and .pdf (9 slides)
+├── presentation_PDF_PPTX/          StudyAssistant.pptx and .pdf (9 slides)
 ├── screenshots_of_the_process/  20 screenshots of the build, in order
 └── docs/                  bug list, logs, prompts, screenshots
 ```
@@ -284,7 +284,7 @@ The whole build in order, from the plan to the finished app. Numbers match the f
 
 ## Presentation
 
-The 9 slides (objectives, architecture, LLM use and debugging, results) are in [presentation/StudyAssistant.pdf](presentation/StudyAssistant.pdf) and [presentation/StudyAssistant.pptx](presentation/StudyAssistant.pptx).
+The 9 slides (objectives, architecture, LLM use and debugging, results) are in [presentation_PDF_PPTX/StudyAssistant.pdf](presentation_PDF_PPTX/StudyAssistant.pdf) and [presentation_PDF_PPTX/StudyAssistant.pptx](presentation_PDF_PPTX/StudyAssistant.pptx).
 
 ## License
 

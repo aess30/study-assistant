@@ -1,4 +1,4 @@
-"""Build presentation/StudyAssistant.pptx (9 slides) from the screenshots in docs/screenshots."""
+"""Build presentation_PDF_PPTX/StudyAssistant.pptx (9 slides) from the screenshots in docs/screenshots."""
 
 from pathlib import Path
 
@@ -9,7 +9,7 @@ from pptx.util import Emu, Inches, Pt
 
 ROOT = Path(__file__).resolve().parent.parent
 SHOTS = ROOT / "docs" / "screenshots"
-OUT = ROOT / "presentation" / "generated_draft.pptx"  # first draft; the final deck was edited by hand
+OUT = ROOT / "presentation_PDF_PPTX" / "generated_draft.pptx"  # first draft; the final deck was edited by hand
 
 BG, PANEL, TEXT, MUTED, ACCENT = "0B1120", "131C31", "F1F5F9", "A9B6CB", "22D3EE"
 FONT = "Arial"
